@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cairn — Wireframe Profil</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --stone: #1a1814;
+    --slate: #2d2a26;
+    --rock: #4a4640;
+    --mist: #9e9890;
+    --snow: #f4f1ec;
+    --cream: #ede9e0;
+    --ai: #5b8c5a;
+    --ai-light: #7aad78;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #e8e4db;
+    font-family: 'DM Sans', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    padding: 40px 20px;
+    gap: 40px;
+    flex-wrap: wrap;
+  }
+
+  .phone-frame {
+    width: 375px;
+    background: var(--stone);
+    border-radius: 44px;
+    padding: 12px;
+    box-shadow: 0 40px 80px rgba(0,0,0,0.35), 0 0 0 1px rgba(255,255,255,0.05);
+    position: relative;
+  }
+
+  .phone-screen {
+    background: var(--snow);
+    border-radius: 34px;
+    overflow: hidden;
+    height: 780px;
+    overflow-y: auto;
+    scrollbar-width: none;
+  }
+  .phone-screen::-webkit-scrollbar { display: none; }
+
+  /* Status bar */
+  .status-bar {
+    background: var(--stone);
+    color: var(--snow);
+    padding: 14px 24px 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+  }
+
+  /* Header */
+  .app-header {
+    background: var(--stone);
+    padding: 8px 24px 20px;
+    color: var(--snow);
+  }
+
+  .app-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    letter-spacing: 0.05em;
+  }
+
+  .app-logo .ai {
+    color: var(--ai-light);
+  }
+
+  .page-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    font-weight: 400;
+    margin-top: 16px;
+    line-height: 1.2;
+  }
+
+  .page-subtitle {
+    font-size: 13px;
+    color: var(--mist);
+    margin-top: 4px;
+    font-weight: 300;
+  }
+
+  /* Content */
+  .content {
+    padding: 24px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  /* Section */
+  .section {
+    background: white;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  }
+
+  .section-header {
+    padding: 14px 16px 12px;
+    border-bottom: 1px solid var(--cream);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .section-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    background: var(--stone);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+  }
+
+  .section-title {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--stone);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  /* Field */
+  .field {
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--cream);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .field:last-child { border-bottom: none; }
+
+  .field-label {
+    font-size: 11px;
+    color: var(--mist);
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    font-weight: 500;
+  }
+
+  .field-value {
+    font-size: 15px;
+    color: var(--stone);
+    font-weight: 400;
+  }
+
+  .field-placeholder {
+    font-size: 15px;
+    color: #ccc;
+    font-style: italic;
+  }
+
+  .field-input {
+    background: var(--cream);
+    border: none;
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 15px;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--stone);
+    width: 100%;
+    outline: none;
+  }
+
+  /* Tags */
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 14px 16px;
+  }
+
+  .tag {
+    background: var(--cream);
+    border: 1.5px solid transparent;
+    color: var(--stone);
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 400;
+    cursor: pointer;
+  }
+
+  .tag.active {
+    background: var(--stone);
+    color: var(--snow);
+  }
+
+  .tag.ai-tag {
+    border-color: var(--ai);
+    color: var(--ai);
+    background: rgba(91, 140, 90, 0.08);
+  }
+
+  /* Toggle row */
+  .toggle-row {
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--cream);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .toggle-row:last-child { border-bottom: none; }
+
+  .toggle-label {
+    font-size: 15px;
+    color: var(--stone);
+  }
+
+  .toggle {
+    width: 44px;
+    height: 26px;
+    background: var(--stone);
+    border-radius: 13px;
+    position: relative;
+    flex-shrink: 0;
+  }
+
+  .toggle::after {
+    content: '';
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: white;
+    border-radius: 50%;
+    top: 3px;
+    right: 3px;
+    transition: right 0.2s;
+  }
+
+  .toggle.off {
+    background: #ddd;
+  }
+
+  .toggle.off::after {
+    right: auto;
+    left: 3px;
+  }
+
+  /* Unit row */
+  .unit-row {
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--cream);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .unit-row:last-child { border-bottom: none; }
+
+  .unit-label {
+    font-size: 15px;
+    color: var(--stone);
+    flex: 1;
+  }
+
+  .unit-input-wrap {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--cream);
+    border-radius: 8px;
+    padding: 8px 12px;
+  }
+
+  .unit-input {
+    background: transparent;
+    border: none;
+    font-size: 15px;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--stone);
+    width: 60px;
+    text-align: right;
+    outline: none;
+    font-weight: 500;
+  }
+
+  .unit-suffix {
+    font-size: 12px;
+    color: var(--mist);
+    font-weight: 400;
+  }
+
+  /* Save button */
+  .btn-save {
+    background: var(--stone);
+    color: var(--snow);
+    border: none;
+    border-radius: 14px;
+    padding: 16px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    width: 100%;
+    cursor: pointer;
+    letter-spacing: 0.02em;
+  }
+
+  /* Nav bar */
+  .nav-bar {
+    background: white;
+    border-top: 1px solid var(--cream);
+    padding: 12px 20px 20px;
+    display: flex;
+    justify-content: space-around;
+  }
+
+  .nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    opacity: 0.4;
+  }
+
+  .nav-item.active { opacity: 1; }
+
+  .nav-icon { font-size: 20px; }
+
+  .nav-label {
+    font-size: 10px;
+    color: var(--stone);
+    font-weight: 500;
+    letter-spacing: 0.04em;
+  }
+
+  /* Screen label */
+  .screen-label {
+    text-align: center;
+    font-size: 12px;
+    color: var(--rock);
+    margin-top: 14px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  /* Annotation */
+  .annotation {
+    position: absolute;
+    right: -160px;
+    background: #fff;
+    border-left: 3px solid var(--ai);
+    padding: 8px 10px;
+    border-radius: 0 8px 8px 0;
+    font-size: 11px;
+    color: var(--rock);
+    width: 150px;
+    line-height: 1.4;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  }
+
+  .annotation::before {
+    content: '';
+    position: absolute;
+    left: -12px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 8px;
+    height: 1px;
+    background: var(--ai);
+  }
+
+  .wrapper {
+    position: relative;
+  }
+</style>
+</head>
+<body>
+
+<div class="wrapper">
+  <div class="phone-frame">
+    <div class="phone-screen">
+
+      <!-- Status bar -->
+      <div class="status-bar">
+        <span>9:41</span>
+        <span>●●●</span>
+      </div>
+
+      <!-- Header -->
+      <div class="app-header">
+        <div class="app-logo">C<span class="ai">AI</span>rn</div>
+        <div class="page-title">Mon profil</div>
+        <div class="page-subtitle">Renseigné une fois, réutilisé à chaque trek</div>
+      </div>
+
+      <!-- Content -->
+      <div class="content">
+
+        <!-- Préférences alimentaires -->
+        <div class="section">
+          <div class="section-header">
+            <div class="section-icon">🥗</div>
+            <div class="section-title">Préférences alimentaires</div>
+          </div>
+          <div class="field">
+            <div class="field-label">Régimes</div>
+            <div class="tags">
+              <span class="tag active">Végétarien</span>
+              <span class="tag">Vegan</span>
+              <span class="tag active ai-tag">IG bas</span>
+              <span class="tag">Sans gluten</span>
+              <span class="tag">Omnivore</span>
+            </div>
+          </div>
+          <div class="field">
+            <div class="field-label">Intolérances</div>
+            <div class="tags">
+              <span class="tag active ai-tag">Lactose</span>
+              <span class="tag">Gluten</span>
+              <span class="tag">Fruits à coque</span>
+              <span class="tag">+ Ajouter</span>
+            </div>
+          </div>
+          <div class="field">
+            <div class="field-label">Aliments non appréciés</div>
+            <div class="field-input" style="background: var(--cream); padding: 10px 12px; border-radius: 8px; font-size: 15px; color: #aaa; font-style: italic;">Ex : sardines, betterave...</div>
+          </div>
+        </div>
+
+        <!-- Équipement -->
+        <div class="section">
+          <div class="section-header">
+            <div class="section-icon">🎒</div>
+            <div class="section-title">Équipement habituel</div>
+          </div>
+          <div class="unit-row">
+            <div class="unit-label">Volume du sac</div>
+            <div class="unit-input-wrap">
+              <input class="unit-input" value="40" type="number">
+              <span class="unit-suffix">litres</span>
+            </div>
+          </div>
+          <div class="unit-row">
+            <div class="unit-label">Poids max nourriture</div>
+            <div class="unit-input-wrap">
+              <input class="unit-input" value="1 800" type="text">
+              <span class="unit-suffix">g/jour</span>
+            </div>
+          </div>
+          <div class="toggle-row">
+            <div class="toggle-label">Réchaud</div>
+            <div class="toggle"></div>
+          </div>
+          <div class="unit-row">
+            <div class="unit-label">Type de réchaud</div>
+            <div class="tags" style="padding: 0;">
+              <span class="tag active" style="font-size:12px">Gaz</span>
+              <span class="tag" style="font-size:12px">Alcool</span>
+              <span class="tag" style="font-size:12px">Esbit</span>
+            </div>
+          </div>
+          <div class="unit-row">
+            <div class="unit-label">Quantité de gaz habituelle</div>
+            <div class="unit-input-wrap">
+              <input class="unit-input" value="230" type="number">
+              <span class="unit-suffix">g</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Physique -->
+        <div class="section">
+          <div class="section-header">
+            <div class="section-icon">⚡</div>
+            <div class="section-title">Profil physique</div>
+          </div>
+          <div class="unit-row">
+            <div class="unit-label">Poids corporel</div>
+            <div class="unit-input-wrap">
+              <input class="unit-input" value="68" type="number">
+              <span class="unit-suffix">kg</span>
+            </div>
+          </div>
+          <div class="field">
+            <div class="field-label">Niveau</div>
+            <div class="tags">
+              <span class="tag">Débutant</span>
+              <span class="tag active">Intermédiaire</span>
+              <span class="tag">Expert</span>
+            </div>
+          </div>
+        </div>
+
+        <button class="btn-save">Enregistrer le profil</button>
+
+      </div>
+
+      <!-- Nav -->
+      <div class="nav-bar">
+        <div class="nav-item">
+          <div class="nav-icon">🏔</div>
+          <div class="nav-label">Treks</div>
+        </div>
+        <div class="nav-item">
+          <div class="nav-icon">＋</div>
+          <div class="nav-label">Nouveau</div>
+        </div>
+        <div class="nav-item active">
+          <div class="nav-icon">👤</div>
+          <div class="nav-label">Profil</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+  <div class="screen-label">Écran — Profil utilisateur</div>
+</div>
+
+</body>
+</html>
